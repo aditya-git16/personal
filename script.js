@@ -1,5 +1,70 @@
 document.querySelector("#year").textContent = new Date().getFullYear();
 
+function cleanTitle(title) {
+  return title.replace(/_$/, "").trim();
+}
+
+function fallbackPost(url) {
+  return {
+    date: "2026-06-27",
+    excerpt: "Open the post to read it.",
+    title: "hello world",
+    url,
+  };
+}
+
+async function loadPost(url) {
+  try {
+    const response = await fetch(`${url}?v=${Date.now()}`, { cache: "no-store" });
+    if (!response.ok) return fallbackPost(url);
+
+    const html = await response.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const title = cleanTitle(doc.querySelector("h1")?.textContent || "untitled");
+    const time = doc.querySelector("time");
+    const bodyParagraph =
+      doc.querySelector(".article p:not(.article-end)") ||
+      doc.querySelector(".article p");
+
+    return {
+      date: time?.getAttribute("datetime") || time?.textContent?.trim() || "",
+      excerpt: bodyParagraph?.textContent?.trim() || "Open the post to read it.",
+      title,
+      url,
+    };
+  } catch {
+    return fallbackPost(url);
+  }
+}
+
+async function renderPostList() {
+  const list = document.querySelector("#post-list");
+  if (!list) return;
+  if (!window.fetch || !window.DOMParser) return;
+
+  const urls = list.dataset.posts
+    .split(",")
+    .map((url) => url.trim())
+    .filter(Boolean);
+
+  const posts = await Promise.all(urls.map(loadPost));
+  list.innerHTML = posts
+    .map(
+      (post) => `
+        <article class="post">
+          <time class="meta" datetime="${post.date}">${post.date}</time>
+          <div>
+            <h3><a href="${post.url}">${post.title}</a></h3>
+            <p>${post.excerpt}</p>
+          </div>
+        </article>
+      `,
+    )
+    .join("");
+}
+
+renderPostList();
+
 // ASCII galaxy.
 (function () {
   const el = document.getElementById("galaxy");

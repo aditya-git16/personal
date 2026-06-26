@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Hello world, a first post on a minimal personal site."
+    />
+    <title>hello world - aditya.txt</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <main class="shell post-page post-shell">
+      <a class="back-link" href="../index.html">../home</a>
+
+      <article>
+        <header class="article-header">
+          <p class="kicker">~/posts/hello-world</p>
+          <h1>hello world<span class="cursor">_</span></h1>
+          <div class="article-meta">
+            <time datetime="2026-06-27">2026-06-27</time>
+            <span> / first post</span>
+          </div>
+        </header>
+
+        <div class="article">
+          <p>
+            Hello world. This is the first small note on this site.
+          </p>
+
+          <pre aria-hidden="true">
+~/posts
+  |
+  +-- hello-world.txt
+  +-- more-soon.txt
+          </pre>
+
+          <hr />
+
+          <p class="article-end">end of file.</p>
+        </div>
+      </article>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> aditya</span>
+        <span>plain files</span>
+      </footer>
+    </main>
+
+    <script>
+      document.querySelector("#year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

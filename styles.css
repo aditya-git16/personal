@@ -160,7 +160,7 @@ h3 {
 .hero-art {
   margin: 0;
   color: var(--blue);
-  justify-self: center;
+  justify-self: end;
   width: 100%;
   min-height: 25em;
   overflow: hidden;
@@ -175,6 +175,7 @@ h3 {
   white-space: pre;
   font-variant-numeric: tabular-nums;
   contain: content;
+  transform: translateX(28px);
 }
 
 .cursor {
@@ -200,7 +201,7 @@ h3 {
 }
 
 .section {
-  padding: 36px 0;
+  padding: 32px 0 36px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -301,6 +302,66 @@ h3 {
   font-size: 13px;
 }
 
+.post-page {
+  width: min(760px, calc(100% - 40px));
+}
+
+.post-shell {
+  padding-top: 42px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 34px;
+  font-size: 14px;
+}
+
+.article-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.article-header h1 {
+  max-width: 680px;
+  margin-bottom: 12px;
+  font-size: clamp(34px, 6vw, 56px);
+}
+
+.article-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.article {
+  padding: 30px 0 18px;
+}
+
+.article p {
+  max-width: 68ch;
+  margin-bottom: 20px;
+  color: var(--soft);
+}
+
+.article pre {
+  overflow-x: auto;
+  margin: 28px 0;
+  padding: 0;
+  color: var(--blue);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.article hr {
+  height: 1px;
+  margin: 30px 0;
+  border: 0;
+  background: var(--line);
+}
+
+.article-end {
+  color: var(--muted);
+}
+
 @keyframes blink {
   50% {
     opacity: 0;
@@ -351,6 +412,7 @@ h3 {
     justify-self: center;
     font-size: clamp(7px, 2vw, 10px);
     min-height: 17em;
+    transform: none;
   }
 
   .post {
@@ -362,5 +424,13 @@ h3 {
   .footer {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .post-page {
+    width: min(100% - 32px, 540px);
+  }
+
+  .article-header h1 {
+    font-size: clamp(34px, 11vw, 46px);
   }
 }
