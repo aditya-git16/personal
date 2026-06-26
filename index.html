@@ -3,91 +3,43 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="A minimal ASCII themed personal site for writing, posts, and projects."
-    />
+    <meta name="description" content="A minimal ASCII-art themed personal site." />
     <title>aditya.txt</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="scanlines" aria-hidden="true"></div>
+
     <main class="shell">
       <header class="site-header">
-        <pre class="logo" aria-label="ASCII logo">
-       _ _ _               
-  __ _| (_) |_ _  _ __ _   
- / _` | | |  _| || / _` |  
- \__,_|_|_|\__|\_, \__,_|  
-              |__/         
-        </pre>
-        <nav class="nav" aria-label="Primary navigation">
+        <pre class="logo" aria-label="terminal">  .---------.
+  |.-------.|
+  ||&gt;run#  ||
+  ||       ||
+  |"-------'|etf
+.-^---------^-.
+| ---~   AMiGA|
+"-------------'</pre>
+        <nav class="nav" aria-label="Primary">
           <a href="#posts">posts</a>
-          <a href="#projects">projects</a>
+          <a href="#work">work</a>
           <a href="#notes">notes</a>
+          <a href="https://github.com/aditya-git16" target="_blank" rel="noopener">github</a>
           <a href="mailto:hello@example.com">mail</a>
         </nav>
       </header>
 
       <section class="hero" aria-labelledby="intro-title">
-        <div>
-          <p class="kicker">~/personal-site</p>
-          <h1 id="intro-title">building / writing / notes</h1>
-          <p>
-            A small plain-text corner for blogs, project logs, quick posts, and
-            notes worth keeping public.
-          </p>
+        <div class="hero-text">
+          <p class="kicker">~/personal</p>
+          <h1 id="intro-title">building<span class="cursor">_</span></h1>
         </div>
-        <pre class="terminal-card" aria-label="Animated terminal decoration">
-<span class="muted">$</span> whoami
-aditya
-
-<span class="muted">$</span> status
-online<span class="cursor">_</span>
-        </pre>
-      </section>
-
-      <section class="marquee" aria-label="Pixel animation">
-        <span class="pixel-runner" aria-hidden="true">-- [o_o] --</span>
-      </section>
-
-      <section id="posts" class="section">
-        <div class="section-heading">
-          <h2>posts</h2>
-          <span>writing + updates</span>
-        </div>
-        <div id="post-list" class="list"></div>
-      </section>
-
-      <section id="projects" class="section">
-        <div class="section-heading">
-          <h2>projects</h2>
-          <span>things shipped or in progress</span>
-        </div>
-        <div id="project-list" class="grid"></div>
-      </section>
-
-      <section id="notes" class="section split">
-        <div>
-          <div class="section-heading">
-            <h2>notes</h2>
-            <span>scratchpad</span>
-          </div>
-          <p>
-            Replace this section with recent links, reading notes, changelogs,
-            or anything too small for a full post.
-          </p>
-        </div>
-        <pre class="mini-art" aria-hidden="true">
- .----.
- |    |  tiny web
- |____|  slow updates
-  /__\
-        </pre>
+        <pre id="galaxy" class="hero-art" aria-label="Rotating ASCII galaxy"></pre>
       </section>
 
       <footer class="footer">
         <span>© <span id="year"></span> aditya</span>
-        <span>built as plain files</span>
+        <span>plain files</span>
       </footer>
     </main>
 
