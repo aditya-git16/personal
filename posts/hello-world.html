@@ -3,55 +3,58 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Hello world, a first post on a minimal personal site."
-    />
-    <title>hello world - aditya.txt</title>
+    <meta name="description" content="Hello world — the first small note on Aditya Anand's site." />
+    <meta name="author" content="Aditya Anand" />
+    <title>Hello world · Aditya Anand</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5f4ed'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='22' font-weight='500' text-anchor='middle' fill='%231B365D'%3EA%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="../styles.css" />
   </head>
   <body>
-    <div class="scanlines" aria-hidden="true"></div>
-
-    <main class="shell post-page post-shell">
-      <a class="back-link" href="../index.html">../home</a>
+    <main class="page">
+      <a class="back" href="../index.html">← Home</a>
 
       <article>
         <header class="article-header">
-          <p class="kicker">~/posts/hello-world</p>
-          <h1>hello world<span class="cursor">_</span></h1>
+          <p class="eyebrow">Writing · Log</p>
+          <h1>Hello world</h1>
           <div class="article-meta">
-            <time datetime="2026-06-27">2026-06-27</time>
-            <span> / first post</span>
+            <time datetime="2026-06-27">June 27, 2026</time>
+            <span class="sep">·</span>
+            <span>First post</span>
           </div>
         </header>
 
         <div class="article">
           <p>
-            Hello world. This is the first small note on this site.
+            Hello world. This is the first small note on this site — the
+            obligatory opening, and a marker for everything that comes after.
           </p>
 
-          <pre aria-hidden="true">
-~/posts
-  |
-  +-- hello-world.txt
-  +-- more-soon.txt
-          </pre>
+          <p>
+            The plan is simple: a plain corner to keep projects, notes, and the
+            occasional log. Nothing fancy, just words that stick around.
+          </p>
+
+          <pre class="code"><code>~/posts
+  ├── hello-world
+  └── more-soon</code></pre>
 
           <hr />
 
-          <p class="article-end">end of file.</p>
+          <p class="article-end">End of file</p>
         </div>
       </article>
 
-      <footer class="footer">
-        <span>© <span id="year"></span> aditya</span>
-        <span>plain files</span>
+      <footer class="foot">
+        <span class="links">
+          <a href="../index.html">Home</a> · <a href="first-log.html">First log →</a>
+        </span>
+        <span class="ethos">© <span id="year"></span> Aditya Anand</span>
       </footer>
     </main>
 
     <script>
-      document.querySelector("#year").textContent = new Date().getFullYear();
+      document.getElementById("year").textContent = new Date().getFullYear();
     </script>
   </body>
 </html>
