@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+public/katex/
+.DS_Store
+
+# private material (research PDFs, plans, extracted problem lists): local only, never published or pushed
+private/

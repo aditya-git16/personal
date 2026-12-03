@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="search" og="index" description="Search notes and projects.">
+  <h1>search</h1>
+  <form class="search" role="search" data-search>
+    <label class="sr-only" for="q">search the site</label>
+    <input id="q" type="search" placeholder="type to search…" autocomplete="off" />
+  </form>
+  <p class="meta" data-status>search runs in the browser and needs javascript.</p>
+  <ul class="rows" data-results></ul>
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const list = document.querySelector('[data-results]')!;
+  const status = document.querySelector('[data-status]')!;
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+  type Pf = {
+    options: (o: object) => Promise<void>;
+    debouncedSearch: (q: string) => Promise<{ results: { data: () => Promise<{ url: string; meta: { title?: string }; excerpt: string }> }[] } | null>;
+  };
+  let pf: Pf | undefined;
+  status.textContent = '';
+  document.querySelector('[data-search]')!.addEventListener('submit', (e) => e.preventDefault());
+  input.addEventListener('input', async () => {
+    try {
+      pf ??= (await import(/* @vite-ignore */ `${base}pagefind/pagefind.js`)) as Pf;
+      await pf.options({ baseUrl: base });
+    } catch {
+      status.textContent = 'the search index is built with `npm run build`; it is not available in dev.';
+      return;
+    }
+    const q = input.value.trim();
+    const res = q ? await pf.debouncedSearch(q) : { results: [] };
+    if (!res) return;
+    const items = await Promise.all(res.results.slice(0, 12).map((r) => r.data()));
+    status.textContent = q ? `${res.results.length} result${res.results.length === 1 ? '' : 's'}` : '';
+    list.replaceChildren(
+      ...items.map((d) => {
+        const li = document.createElement('li');
+        li.style.display = 'block';
+        const a = document.createElement('a');
+        a.href = d.url;
+        a.textContent = d.meta.title ?? d.url;
+        const p = document.createElement('p');
+        p.className = 'meta';
+        p.style.margin = '0.2rem 0 0.6rem';
+        p.innerHTML = d.excerpt; // pagefind escapes the excerpt and adds <mark>
+        li.append(a, p);
+        return li;
+      }),
+    );
+  });
+</script>

@@ -1,0 +1,68 @@
+---
+// Shared article shell for notes and work pages: title, metadata, optional TOC, body, prev/next.
+import type { MarkdownHeading } from 'astro';
+import Base from './Base.astro';
+import { url } from '../lib/site.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  og: string;
+  math: boolean;
+  headings: MarkdownHeading[];
+  words: number;
+  prev?: { href: string; title: string } | undefined;
+  next?: { href: string; title: string } | undefined;
+}
+const { title, description, og, math, headings, words, prev, next } = Astro.props;
+const toc = words > 1500 ? headings.filter((h) => h.depth <= 3) : [];
+---
+
+<Base title={title} description={description} og={og} math={math} type="article">
+  <article data-pagefind-body>
+    <header>
+      <h1>{title}</h1>
+      <slot name="meta" />
+    </header>
+    {
+      toc.length > 0 && (
+        <nav class="toc meta" aria-label="contents">
+          <p class="label">contents</p>
+          <ul class="rows">
+            {toc.map((h) => (
+              <li style={`padding-left:${(h.depth - 2) * 1.2}rem`}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+    <slot name="before" />
+    <div class="prose">
+      <slot />
+    </div>
+    <slot name="after" />
+  </article>
+  {
+    (prev || next) && (
+      <nav class="prevnext meta" aria-label="more">
+        <hr />
+        <ul class="rows">
+          {prev && (
+            <li>
+              <span>← older</span>
+              <a class="grow" href={url(prev.href)}>{prev.title}</a>
+            </li>
+          )}
+          {next && (
+            <li>
+              <span>→ newer</span>
+              <a class="grow" href={url(next.href)}>{next.title}</a>
+            </li>
+          )}
+        </ul>
+      </nav>
+    )
+  }
+</Base>

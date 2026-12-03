@@ -1,0 +1,21 @@
+---
+// <Figure src={img} caption="…" source="https://…/scripts/fig.py" alt="…" />
+// Figures are numbered automatically (CSS counter) within a page.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  src: ImageMetadata | string;
+  caption: string;
+  source?: string;
+  alt?: string;
+}
+const { src, caption, source, alt = caption } = Astro.props;
+---
+
+<figure class="fig">
+  {typeof src === 'string' ? <img src={src} alt={alt} loading="lazy" decoding="async" /> : <Image src={src} alt={alt} />}
+  <figcaption>
+    {caption}
+    {source && <> · <a href={source}>source</a></>}
+  </figcaption>
+</figure>

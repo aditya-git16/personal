@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site.ts';
+---
+
+<Base title="not found">
+  <h1>404</h1>
+  <p class="meta">no page here. try <a href={url('/')}>the start</a> or <a href={url('/search/')}>search</a>.</p>
+</Base>

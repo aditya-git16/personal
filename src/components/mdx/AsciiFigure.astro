@@ -1,0 +1,13 @@
+---
+// <AsciiFigure caption="…">{`  ascii art here  `}</AsciiFigure>
+interface Props {
+  caption?: string;
+  label?: string;
+}
+const { caption, label = caption } = Astro.props;
+---
+
+<figure class="fig">
+  <pre class="ascii" role="img" aria-label={label}><slot /></pre>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

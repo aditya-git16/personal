@@ -1,0 +1,160 @@
+---
+// /work/ (index, only when entries exist) and /work/<slug>/.
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Entry from '../../layouts/Entry.astro';
+import { components } from '../../components/mdx/index.ts';
+import { getWork, getNotes, workPath, type Work } from '../../lib/content.ts';
+import { url, fmtDate, isoDate } from '../../lib/site.ts';
+
+export async function getStaticPaths() {
+  const work = await getWork();
+  if (!work.length) return [];
+  return [
+    { params: { path: undefined }, props: { w: undefined } },
+    ...work.map((w) => ({ params: { path: w.id }, props: { w } })),
+  ];
+}
+interface Props {
+  w?: Work;
+}
+const { w } = Astro.props;
+const work = await getWork();
+const TRACKS = ['plasma', 'ml', 'nuclear', 'materials', 'combined', 'low-temperature'] as const;
+
+let page = null;
+if (w) {
+  const r = await render(w);
+  const fm = r.remarkPluginFrontmatter as { hasMath?: boolean; words?: number };
+  const logs = (await getNotes()).filter((n) => n.data.project === w.id);
+  page = { ...r, fm, logs };
+}
+
+// index grouping by track; software last under a muted heading
+const research = work.filter((x) => x.data.track !== 'software');
+const software = work.filter((x) => x.data.track === 'software');
+const groups = TRACKS.map((t) => ({ t, items: research.filter((x) => x.data.track === t) })).filter((g) => g.items.length);
+const present = TRACKS.filter((t) => research.some((x) => x.data.track === t));
+const filterCss = present
+  .map((t) => `.work:has(#f-${t}:checked) li[data-track]:not([data-track="${t}"]),.work:has(#f-${t}:checked) .grp:not(:has([data-track="${t}"])){display:none}`)
+  .join('');
+---
+
+{
+  w && page ? (
+    <Entry
+      title={w.data.title}
+      description={w.data.summary}
+      og={`work/${w.id}`}
+      math={!!page.fm.hasMath}
+      headings={page.headings}
+      words={page.fm.words ?? 0}
+    >
+      <div slot="meta">
+        <p class="meta">
+          {w.data.track} · <span class={`st-${w.data.status}`}>{w.data.status}</span> · started{' '}
+          <time datetime={isoDate(w.data.started)}>{fmtDate(w.data.started)}</time> · updated{' '}
+          <time datetime={isoDate(w.data.updated)}>{fmtDate(w.data.updated)}</time>
+          {w.data.repo && <> · <a href={w.data.repo}>repository</a></>}
+        </p>
+        <p class="lede">{w.data.summary}</p>
+      </div>
+      <div slot="before">
+        {w.data.verification && (
+          <aside class="verify" aria-label="verification">
+            <b>verified against:</b> {w.data.verification}
+          </aside>
+        )}
+        {w.data.portfolio_figure && (
+          <figure>
+            <Image src={w.data.portfolio_figure.src} alt={w.data.portfolio_figure.caption} />
+            <figcaption>
+              {w.data.portfolio_figure.caption}
+              {w.data.portfolio_figure.source && <> · <a href={w.data.portfolio_figure.source}>source</a></>}
+            </figcaption>
+          </figure>
+        )}
+      </div>
+      <page.Content components={components} />
+      <div slot="after">
+        {w.data.figures?.map((f) => (
+          <figure class="fig">
+            <Image src={f.src} alt={f.caption} />
+            <figcaption>
+              {f.caption}
+              {f.source && <> · <a href={f.source}>source</a></>}
+            </figcaption>
+          </figure>
+        ))}
+        {page.logs.length > 0 && (
+          <>
+            <p class="label">project log</p>
+            <ul class="rows">
+              {page.logs.map((n) => (
+                <li>
+                  <time class="meta">{isoDate(n.data.date)}</time>
+                  <a class="grow" href={url(`/notes/${n.id}/`)}>{n.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {w.data.repo && (
+          <p class="meta">
+            code and figure scripts: <a href={w.data.repo}>{w.data.repo.replace(/^https?:\/\//, '')}</a>
+          </p>
+        )}
+      </div>
+    </Entry>
+  ) : (
+    <Base title="work" og="work">
+      <style set:html={filterCss} />
+      <div class="work">
+        <h1>work</h1>
+        {present.length > 1 && (
+          <fieldset class="chips" style="border:0;padding:0">
+            <legend class="sr-only">filter by track</legend>
+            <label><input type="radio" name="track" id="f-all" checked /> all</label>
+            {present.map((t) => (
+              <label>
+                <input type="radio" name="track" id={`f-${t}`} /> {t}
+              </label>
+            ))}
+          </fieldset>
+        )}
+        {groups.map((g) => (
+          <section class="grp">
+            <h2 class="label">{g.t}</h2>
+            <ul class="rows">
+              {g.items.map((x) => (
+                <li data-track={x.data.track} class="thumb-host">
+                  <a class="grow" href={url(workPath(x))}>{x.data.title.toLowerCase()}</a>
+                  <span class={`meta st-${x.data.status}`}>· {x.data.status}</span>
+                  {x.data.portfolio_figure && (
+                    <span class="thumb" aria-hidden="true">
+                      <Image src={x.data.portfolio_figure.src} alt="" width={224} />
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        {software.length > 0 && (
+          <section>
+            <h2 class="label">software</h2>
+            <ul class="rows">
+              {software.map((x) => (
+                <li>
+                  <a class="grow" href={url(workPath(x))}>{x.data.title.toLowerCase()}</a>
+                  <span class="meta">{x.data.summary}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </Base>
+  )
+}

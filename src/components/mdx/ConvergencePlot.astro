@@ -1,0 +1,75 @@
+---
+// <ConvergencePlot data={rows} slope={2} x="h" y="max error" caption="…" />
+// `data`: an array of {x, error} (or [x, error] pairs), or CSV text with two numeric columns
+// (import it with `import csv from './conv.csv?raw'`). Draws a static log–log SVG with the
+// expected slope as a dashed reference line, and reports the observed order (least squares).
+type Row = { x: number; error: number };
+interface Props {
+  data: Row[] | [number, number][] | string;
+  slope: number;
+  x?: string;
+  y?: string;
+  caption?: string;
+}
+const { data, slope, x: xl = 'h', y: yl = 'error', caption } = Astro.props;
+
+const rows: Row[] = (
+  typeof data === 'string'
+    ? data
+        .trim()
+        .split(/\r?\n/)
+        .map((l) => l.split(/[,\s]+/).map(Number))
+        .filter((r) => r.length >= 2 && r.every(Number.isFinite))
+        .map(([a, b]) => ({ x: a!, error: b! }))
+    : data.map((r) => (Array.isArray(r) ? { x: r[0], error: r[1] } : r))
+).sort((a, b) => a.x - b.x);
+if (rows.length < 2 || rows.some((r) => r.x <= 0 || r.error <= 0))
+  throw new Error('<ConvergencePlot>: need at least two rows with positive x and error');
+
+const lx = rows.map((r) => Math.log10(r.x));
+const ly = rows.map((r) => Math.log10(r.error));
+const n = rows.length;
+const mx = lx.reduce((a, b) => a + b) / n;
+const my = ly.reduce((a, b) => a + b) / n;
+const observed = lx.reduce((s, v, i) => s + (v - mx) * (ly[i]! - my), 0) / lx.reduce((s, v) => s + (v - mx) ** 2, 0);
+
+const W = 560, H = 340, L = 64, R = 20, T = 16, B = 48;
+const x0 = Math.floor(Math.min(...lx)), x1 = Math.ceil(Math.max(...lx));
+// reference line through the finest-resolution point
+const refY = (v: number) => ly[0]! + slope * (v - lx[0]!);
+const y0 = Math.floor(Math.min(...ly)), y1 = Math.ceil(Math.max(...ly));
+const px = (v: number) => L + ((v - x0) / (x1 - x0 || 1)) * (W - L - R);
+const py = (v: number) => T + (1 - (v - y0) / (y1 - y0 || 1)) * (H - T - B);
+const clipY = (v: number) => Math.max(y0, Math.min(y1, v));
+// clip the reference line to the plot box
+const rx = [x0, x1].map((v) => {
+  const yv = refY(v);
+  return yv < y0 ? lx[0]! + (y0 - ly[0]!) / slope : yv > y1 ? lx[0]! + (y1 - ly[0]!) / slope : v;
+});
+const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const sup = (e: number) => `10${String(e).replace('-', '⁻').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]!)}`;
+const fmt = (v: number) => v.toPrecision(3);
+---
+
+<figure class="fig conv">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`log–log plot of ${yl} against ${xl}; observed order ${observed.toFixed(2)}, expected ${slope}`} font-family="var(--mono)" font-size="12">
+    {range(x0, x1).map((e) => <g><line x1={px(e)} x2={px(e)} y1={T} y2={H - B} stroke="var(--rule)" /><text x={px(e)} y={H - B + 18} text-anchor="middle" fill="var(--muted)">{sup(e)}</text></g>)}
+    {range(y0, y1).map((e) => <g><line x1={L} x2={W - R} y1={py(e)} y2={py(e)} stroke="var(--rule)" /><text x={L - 8} y={py(e) + 4} text-anchor="end" fill="var(--muted)">{sup(e)}</text></g>)}
+    <line x1={px(rx[0]!)} y1={py(clipY(refY(rx[0]!)))} x2={px(rx[1]!)} y2={py(clipY(refY(rx[1]!)))} stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4" />
+    <text x={px(rx[1]!) - 4} y={py(clipY(refY(rx[1]!))) + 16} text-anchor="end" fill="var(--muted)">slope {slope}</text>
+    <polyline points={rows.map((_, i) => `${px(lx[i]!)},${py(ly[i]!)}`).join(' ')} fill="none" stroke="var(--text)" stroke-width="2" />
+    {rows.map((r, i) => <circle cx={px(lx[i]!)} cy={py(ly[i]!)} r="4" fill="var(--text)" stroke="var(--bg)" stroke-width="2"><title>{xl} = {fmt(r.x)}, {yl} = {fmt(r.error)}</title></circle>)}
+    <text x={(L + W - R) / 2} y={H - 8} text-anchor="middle" fill="var(--muted)">{xl}</text>
+    <text transform={`translate(14 ${(T + H - B) / 2}) rotate(-90)`} text-anchor="middle" fill="var(--muted)">{yl}</text>
+  </svg>
+  <figcaption>
+    {caption && <>{caption} · </>}observed order {observed.toFixed(2)} (least squares), expected {slope}
+  </figcaption>
+  <details class="meta">
+    <summary>data</summary>
+    <table>
+      <thead><tr><th>{xl}</th><th>{yl}</th></tr></thead>
+      <tbody>{rows.map((r) => <tr><td>{fmt(r.x)}</td><td>{fmt(r.error)}</td></tr>)}</tbody>
+    </table>
+  </details>
+</figure>

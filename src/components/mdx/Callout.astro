@@ -1,0 +1,12 @@
+---
+// <Callout kind="note|warning|open-question">…</Callout>
+interface Props {
+  kind?: 'note' | 'warning' | 'open-question';
+}
+const { kind = 'note' } = Astro.props;
+---
+
+<aside class={`callout ${kind}`}>
+  <span class="meta">{kind.replace('-', ' ')}</span>
+  <slot />
+</aside>

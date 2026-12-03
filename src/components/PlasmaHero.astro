@@ -1,0 +1,10 @@
+---
+// Homepage background: a tokamak plasma in cross-section, drawn as glowing ASCII. Decorative.
+---
+
+<div class="plate" aria-hidden="true" data-plasma><canvas></canvas></div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-plasma]');
+  if (root) import('../scripts/plasma.ts').then((m) => m.start(root));
+</script>

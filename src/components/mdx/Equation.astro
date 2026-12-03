@@ -1,0 +1,10 @@
+---
+// <Equation id="gs"> $$ … $$ </Equation> — numbered display math; cite with $\eqref{gs}$.
+// The number is assigned at build time by src/lib/markdown/remark-equations.mjs.
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<div class="eq" id={`eq-${id}`}><slot /></div>

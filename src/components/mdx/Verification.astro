@@ -1,0 +1,14 @@
+---
+// <Verification against="Bosch–Hale tabulated reactivities" result="max relative error 2e-4" />
+interface Props {
+  against: string;
+  result?: string;
+}
+const { against, result } = Astro.props;
+---
+
+<aside class="verify" aria-label="verification">
+  <b>verified against:</b> {against}
+  {result && <p><span class="muted">result:</span> {result}</p>}
+  {Astro.slots.has('default') && <p><slot /></p>}
+</aside>

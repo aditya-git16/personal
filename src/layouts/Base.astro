@@ -1,0 +1,129 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { SITE, url } from '../lib/site.ts';
+import { getWork, getNotes } from '../lib/content.ts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  og?: string; // OG image path under /og/, without extension
+  math?: boolean;
+  type?: 'website' | 'article';
+  home?: boolean; // full-bleed landing page: no footer, content over the ambient background
+}
+const { title, description = SITE.description, og = 'index', math = false, type = 'website', home = false } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.name}` : SITE.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(url(`/og/${og}.png`), Astro.site);
+
+const [work, notes] = await Promise.all([getWork(), getNotes()]);
+const nav = [
+  { href: '/', label: 'plasma', show: true },
+  { href: '/work/', label: 'work', show: work.length > 0 },
+  { href: '/notes/', label: 'notes', show: notes.length > 0 },
+  { href: '/about/', label: 'about', show: true },
+].filter((n) => n.show);
+const here = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const current = (href: string) => (href === '/' ? here === '/' : here.startsWith(href));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href={url('/rss.xml')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <Font cssVariable="--font-mono" preload={[{ weight: 400, style: 'normal' }, { weight: 700, style: 'normal' }]} />
+    <Font cssVariable="--font-serif" preload={[{ weight: 400, style: 'normal' }]} />
+    {math && <link rel="stylesheet" href={url('/katex/katex.min.css')} />}
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body class:list={[home && 'home']}>
+    <a class="skip" href="#main">skip to content</a>
+    <header class="wrap site-head">
+      <nav aria-label="main" class="nav-row">
+        <ul class="nav">
+          {
+            nav.map((n) => (
+              <li>
+                <a href={url(n.href)} aria-current={current(n.href) ? 'page' : undefined}>
+                  {n.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <button class="theme-toggle" type="button" data-pending aria-label="toggle light and dark theme">
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"></path></svg>
+        </button>
+      </nav>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap site-foot" hidden={home}>
+      <span>© {new Date().getFullYear()} {SITE.author}</span>
+      <a href={url('/search/')}>search</a>
+      <a href={url('/rss.xml')}>rss</a>
+      <a href={SITE.github}>github</a>
+    </footer>
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      if (btn) {
+        const root = document.documentElement;
+        const sys = () => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        const cur = () => root.dataset.theme ?? sys();
+        const label = () => btn.setAttribute('aria-label', cur() === 'dark' ? 'switch to light theme' : 'switch to dark theme');
+        delete btn.dataset.pending;
+        label();
+        btn.addEventListener('click', () => {
+          const next = cur() === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('theme', next);
+          } catch {
+            /* storage unavailable: theme lasts for this page only */
+          }
+          label();
+        });
+      }
+      // copy buttons on code blocks
+      for (const pre of document.querySelectorAll<HTMLPreElement>('pre.astro-code')) {
+        const b = document.createElement('button');
+        b.className = 'copy';
+        b.type = 'button';
+        b.textContent = 'copy';
+        b.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? '');
+            b.textContent = 'copied';
+          } catch {
+            b.textContent = 'select & copy';
+          }
+          setTimeout(() => (b.textContent = 'copy'), 1500);
+        });
+        pre.append(b);
+      }
+    </script>
+  </body>
+</html>

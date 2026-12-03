@@ -1,0 +1,19 @@
+---
+// <PdfLink href="/files/thesis-poster.pdf" pages={1}>poster</PdfLink>
+// The file must be in public/; its size is read at build time. Pass `pages` to show a page count.
+import fs from 'node:fs';
+import path from 'node:path';
+import { url } from '../../lib/site.ts';
+interface Props {
+  href: string;
+  pages?: number;
+}
+const { href, pages: given } = Astro.props;
+const file = path.resolve(process.cwd(), 'public', href.replace(/^\//, ''));
+if (!fs.existsSync(file)) throw new Error(`<PdfLink>: ${href} not found in public/`);
+const kb = fs.statSync(file).size / 1024;
+const size = kb > 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${Math.round(kb)} KB`;
+const pages = given;
+---
+
+<a href={url(href)}><slot /></a> <span class="meta">(pdf{pages ? `, ${pages} pp.` : ''}, {size})</span>

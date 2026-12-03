@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PlasmaHero from '../components/PlasmaHero.astro';
+import { SITE } from '../lib/site.ts';
+---
+
+<Base home>
+  <PlasmaHero />
+  <section class="intro">
+    <div class="intro-body">
+      <p>hi, I'm aditya, undergrad @ iitd working on computational plasma physics, fusion, plasma–materials interaction and surrogate models.</p>
+    </div>
+    <p class="links-row">
+      <a href={SITE.github}>github</a>{' '}<span>/</span>{' '}<a href={`mailto:${SITE.email}`}>email</a>
+    </p>
+  </section>
+</Base>

@@ -1,0 +1,90 @@
+---
+// /notes/ (index, only when notes exist) and /notes/<slug>/.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Entry from '../../layouts/Entry.astro';
+import { components } from '../../components/mdx/index.ts';
+import { getNotes, getWork, workPath, type Note } from '../../lib/content.ts';
+import { url, fmtDate, isoDate } from '../../lib/site.ts';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  if (!notes.length) return [];
+  return [
+    { params: { slug: undefined }, props: { note: undefined } },
+    ...notes.map((note, i) => ({
+      params: { slug: note.id },
+      props: { note, older: notes[i + 1], newer: notes[i - 1] },
+    })),
+  ];
+}
+interface Props {
+  note?: Note;
+  older?: Note;
+  newer?: Note;
+}
+const { note, older, newer } = Astro.props;
+const notes = await getNotes();
+const KIND: Record<string, string> = {
+  derivation: 'derivation',
+  'project-log': 'project log',
+  'paper-notes': 'paper notes',
+  'open-problem': 'open problem',
+  essay: 'essay',
+};
+
+let body = null;
+if (note) {
+  const r = await render(note);
+  const fm = r.remarkPluginFrontmatter as { hasMath?: boolean; words?: number; minutes?: number };
+  const work = note.data.project ? (await getWork()).find((w) => w.id === note.data.project) : undefined;
+  body = { ...r, fm, work };
+}
+const link = (n: Note | undefined) => n && { href: `/notes/${n.id}/`, title: n.data.title };
+---
+
+{
+  note && body ? (
+    <Entry
+      title={note.data.title}
+      description={note.data.summary}
+      og={`notes/${note.id}`}
+      math={!!body.fm.hasMath}
+      headings={body.headings}
+      words={body.fm.words ?? 0}
+      prev={link(older)}
+      next={link(newer)}
+    >
+      <p class="meta" slot="meta">
+        {KIND[note.data.kind]} · <time datetime={isoDate(note.data.date)}>{fmtDate(note.data.date)}</time>
+        {note.data.updated && <> · updated {fmtDate(note.data.updated)}</>} · {body.fm.minutes ?? 1} min read
+        {note.data.tags.map((t) => <> · <a href={url(`/notes/tags/${t}/`)}>#{t}</a></>)}
+      </p>
+      <div slot="before">
+        {body.work && (
+          <p class="meta">log for <a href={url(workPath(body.work))}>{body.work.data.title}</a></p>
+        )}
+        {note.data.kind === 'paper-notes' && (
+          <p class="meta">
+            notes on <a href={note.data.paper_url}>{note.data.paper_title}</a> ({note.data.paper_date})
+          </p>
+        )}
+      </div>
+      <body.Content components={components} />
+    </Entry>
+  ) : (
+    <Base title="notes" og="notes">
+      <h1>notes</h1>
+      <p class="meta">derivations, project logs, paper notes and essays · <a href={url('/rss.xml')}>rss</a></p>
+      <ul class="rows">
+        {notes.map((n) => (
+          <li>
+            <time class="meta" datetime={isoDate(n.data.date)}>{isoDate(n.data.date)}</time>
+            <a class="grow" href={url(`/notes/${n.id}/`)}>{n.data.title}</a>
+            <span class="meta">{KIND[n.data.kind]}</span>
+          </li>
+        ))}
+      </ul>
+    </Base>
+  )
+}

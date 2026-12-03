@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, url } from '../lib/site.ts';
+import { now } from '../lib/data.ts';
+---
+
+<Base title="about" og="about" description="About Aditya Anand: computational plasma physics, plasma–materials interaction and machine learning, IIT Delhi.">
+  <div data-pagefind-body>
+    <h1>about</h1>
+    <div class="prose">
+      <p>
+        I am a final-year B.Tech student in Energy Science and Engineering at IIT Delhi, graduating in December 2027. For my bachelor's
+        thesis I modelled a graphite-electrode DC thermal arc in Ar/CO₂ in COMSOL, framed as verification, validation and uncertainty
+        quantification.
+      </p>
+      <p>
+        My research interests are in computational plasma physics, from fusion (equilibrium, transport, exhaust, disruptions) to
+        low-temperature and thermal plasmas (discharges, plasma chemistry, sheaths); plasma–materials interaction (sputtering, erosion,
+        hydrogen retention, etching and deposition); machine learning for plasma physics, done against strong baselines; and
+        verification and uncertainty quantification of simulations.
+      </p>
+      <p>
+        Before turning to plasma physics full-time, I was a cryptography and software engineering intern at Aerius Labs (2024–2025),
+        working on Merkle-tree proofs, a modified SP1 and a RISC-V zkVM to prove Solana-based Rust programs, and an OP Nimbus client
+        for optimistic proofs. I then worked as SDE-1 at Aerius Labs / VEX (2025–2026), building an exchange backend, DevOps and
+        testing. I write mostly Rust and Python.
+      </p>
+    </div>
+
+    {
+      now.length > 0 && (
+        <>
+          <h2 class="label">currently</h2>
+          <ul class="now">
+            {now.map((x) => (
+              <li>{x}</li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+
+    <p class="links" style="margin-top:2.5rem">
+      <a href={SITE.github}>github</a>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      {SITE.cv && <a href={url(SITE.cv)}>cv</a>}
+    </p>
+  </div>
+</Base>

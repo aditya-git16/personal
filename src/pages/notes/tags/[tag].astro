@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getNotes, type Note } from '../../../lib/content.ts';
+import { url, isoDate } from '../../../lib/site.ts';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  const tags = [...new Set(notes.flatMap((n) => n.data.tags))];
+  return tags.map((tag) => ({ params: { tag }, props: { notes: notes.filter((n) => n.data.tags.includes(tag)) } }));
+}
+interface Props {
+  notes: Note[];
+}
+const { tag } = Astro.params;
+const { notes } = Astro.props;
+---
+
+<Base title={`#${tag}`} og="notes">
+  <h1>#{tag}</h1>
+  <ul class="rows">
+    {
+      notes.map((n) => (
+        <li>
+          <time class="meta" datetime={isoDate(n.data.date)}>{isoDate(n.data.date)}</time>
+          <a class="grow" href={url(`/notes/${n.id}/`)}>{n.data.title}</a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
