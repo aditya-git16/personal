@@ -78,4 +78,5 @@ describe('details', () => {
     for (let i = 0; i < 20; i++) blobs = stepBlobs(blobs, 0.5, never);
     expect(blobs).toHaveLength(0);
   });
+
 });

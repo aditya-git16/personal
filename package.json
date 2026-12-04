@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "new:note": "node scripts/new-note.mjs",
-    "new:work": "node scripts/new-work.mjs"
+    "new:work": "node scripts/new-work.mjs",
+    "favicon": "node scripts/favicon.ts"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",

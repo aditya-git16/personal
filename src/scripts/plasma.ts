@@ -10,7 +10,6 @@ const hex = (h: string): RGB => {
 const DARK = ['#3a1452', '#6d2a9a', '#b03fc4', '#ec5fc8', '#ff9fdc', '#fff0fa'].map(hex);
 // on paper: the same hues as ink, light to dark
 const LIGHT = ['#dccbe8', '#b48ad0', '#8f45b4', '#a02a86', '#6c1460', '#2e0830'].map(hex);
-// light glyphs: the colour carries the brightness, the characters stay quiet
 const GLYPHS = ' .·:+*x#'; // no horizontal strokes, so gradients never read as stripes
 
 const mixRamp = (stops: RGB[], e: number): RGB => {
