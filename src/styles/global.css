@@ -636,6 +636,26 @@ figure.fig > figcaption::before {
 .plate canvas {
   display: block;
 }
+.plate-caption {
+  position: fixed;
+  z-index: 1;
+  top: clamp(5.5rem, 16vh, 10rem);
+  left: 6vw;
+  pointer-events: none;
+  font-size: 11.5px;
+  line-height: 1.9;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.plate-caption p {
+  margin: 0;
+  white-space: pre;
+}
+.plate-caption .plate-title {
+  color: var(--text);
+  opacity: 0.75;
+  margin-bottom: 0.35rem;
+}
 body.home main {
   position: relative;
   z-index: 1;
@@ -672,5 +692,8 @@ body.home main {
   .intro {
     max-width: none;
     font-size: 14px;
+  }
+  .plate-caption {
+    display: none;
   }
 }

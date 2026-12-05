@@ -2,10 +2,19 @@
 import Base from '../layouts/Base.astro';
 import PlasmaHero from '../components/PlasmaHero.astro';
 import { SITE } from '../lib/site.ts';
+import { SHAPE } from '../lib/plasma/tokamak.ts';
+
+const f = (x: number) => x.toFixed(2);
+const shape = `κ ${f(SHAPE.kappa)} / ${f(SHAPE.kappaLow)}   δ ${f(SHAPE.delta)} / ${f(SHAPE.deltaLow)}   Δ₀ ${f(SHAPE.shift)}`;
 ---
 
 <Base home>
   <PlasmaHero />
+  <aside class="plate-caption" aria-hidden="true">
+    <p class="plate-title">fig. 1 · single-null tokamak, poloidal section</p>
+    <p>{shape}</p>
+    <p data-plasma-readout>t 000.00 s</p>
+  </aside>
   <section class="intro">
     <div class="intro-body">
       <p>hi, I'm aditya, undergrad @ iitd working on computational plasma physics, fusion, plasma–materials interaction and surrogate models.</p>

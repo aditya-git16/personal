@@ -1,5 +1,15 @@
 // Draws the tokamak cross-section (src/lib/plasma/tokamak.ts) as glowing ASCII on a canvas.
-import { buildMap, emission, stepBlobs, type Blob, type CellMap } from '../lib/plasma/tokamak.ts';
+import {
+  buildMap,
+  emission,
+  stepBlobs,
+  surface,
+  XPT,
+  STRIKE_IN,
+  STRIKE_OUT,
+  type Blob,
+  type CellMap,
+} from '../lib/plasma/tokamak.ts';
 
 type RGB = [number, number, number];
 const hex = (h: string): RGB => {
@@ -26,6 +36,8 @@ export function start(root: HTMLElement): void {
   const canvas = root.querySelector('canvas')!;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  const readout = document.querySelector<HTMLElement>('[data-plasma-readout]');
+  let lastTick = -1;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isDark = () => {
     const th = document.documentElement.dataset.theme;
@@ -46,6 +58,8 @@ export function start(root: HTMLElement): void {
   let ch = 12.8;
   let ox = 0;
   let oy = 0;
+  let narrow = false;
+  let muted = '#7d7b74';
 
   const layout = () => {
     const W = innerWidth;
@@ -56,7 +70,7 @@ export function start(root: HTMLElement): void {
     canvas.style.width = `${W}px`;
     canvas.style.height = `${H}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const narrow = W < 820;
+    narrow = W < 820;
     const head = (document.querySelector('.site-head')?.getBoundingClientRect().bottom ?? 60) + 4;
     const textTop = document.querySelector('.intro')?.getBoundingClientRect().top ?? H * 0.6;
     const r = narrow
@@ -73,6 +87,45 @@ export function start(root: HTMLElement): void {
     dark = isDark();
     stops = dark ? DARK : LIGHT;
     font = getComputedStyle(document.body).fontFamily;
+    muted = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || muted;
+  };
+
+  // pixel centre of the cell containing the world point (R, Z)
+  const px = (R: number, Z: number): [number, number] => {
+    const [i, j] = map!.toCell(R, Z);
+    return [ox + (i + 0.5) * cw, oy + (j + 0.5) * ch];
+  };
+
+  // figure label: hairline leader from the feature, a dot on it, text past the end of the line
+  const label = (at: [number, number], dx: number, dy: number, text: string, alpha: number) => {
+    const [x, y] = px(at[0], at[1]);
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = muted;
+    ctx.fillStyle = muted;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + dx, y + dy);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, y, 1.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.textAlign = dx < 0 ? 'right' : 'left';
+    ctx.fillText(text, x + dx + (dx < 0 ? -6 : 6), y + dy);
+    ctx.globalAlpha = 1;
+  };
+
+  const annotate = () => {
+    const a = dark ? 0.6 : 0.75;
+    ctx.font = `11px ${font}`;
+    ctx.textBaseline = 'middle';
+    label(surface(1.02, 2.45), -70, -26, 'separatrix', a);
+    label([XPT[0] - 0.02, XPT[1]], -70, 0, 'x-point', a);
+    label(STRIKE_IN, -46, 0, 'inner target', a);
+    label(STRIKE_OUT, 46, 0, 'outer target', a);
+    let b: Blob | undefined;
+    for (const c of blobs) if (!b || c.life > b.life) b = c;
+    if (b && b.life > 0.35) label(surface(b.rho, b.theta), 44, -22, 'filament', a * Math.min(1, (b.life - 0.35) * 3));
   };
 
   const put = (i: number, j: number, c: string, color: string) => {
@@ -128,6 +181,15 @@ export function start(root: HTMLElement): void {
         if (gi === 0) continue;
         put(i, j, GLYPHS[gi]!, rgb(mixRamp(stops, e)));
       }
+
+    if (!narrow) annotate();
+
+    const tick = Math.floor(t * 4);
+    if (readout && tick !== lastTick) {
+      lastTick = tick;
+      const n = blobs.length;
+      readout.textContent = `t ${t.toFixed(2).padStart(6, '0')} s · ${n} filament${n === 1 ? '' : 's'} in the sol`;
+    }
   };
 
   const restart = () => {
