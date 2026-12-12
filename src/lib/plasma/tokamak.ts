@@ -1,4 +1,4 @@
-// A tokamak plasma in poloidal cross-section, for the homepage.
+// A tokamak plasma in poloidal cross-section, for the favicon.
 // Geometry: Miller-type nested flux surfaces R = Δ(ρ) + ρ·cos(θ + δρ·sin θ), Z = κρ·sin θ, with a
 // Shafranov shift Δ(ρ) = Δ0(1 − ρ²) pushing the inner surfaces outboard and separate upper and
 // lower shaping (a single-null plasma is pointed at the bottom, where two divertor legs run from the
@@ -6,7 +6,7 @@
 // The picture is drawn only with brightness: a hot core, smooth turbulence that is sheared and grows
 // towards the edge, a thin scrape-off-layer halo, glowing divertor legs, and filaments ("blobs")
 // leaving the edge. No outline characters, so the silhouette stays smooth.
-// Pure functions; drawing is in src/scripts/plasma.ts.
+// Pure functions; drawn by scripts/favicon.ts; the homepage island (src/scripts/island.ts) uses its filaments.
 
 export const SHAPE = { kappa: 1.7, delta: 0.5, kappaLow: 1.9, deltaLow: 0.7, shift: 0.22 };
 const TAU = Math.PI * 2;

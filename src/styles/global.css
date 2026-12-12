@@ -635,6 +635,7 @@ figure.fig > figcaption::before {
 }
 .plate canvas {
   display: block;
+  image-rendering: pixelated;
 }
 .plate-caption {
   position: fixed;
@@ -651,10 +652,16 @@ figure.fig > figcaption::before {
   margin: 0;
   white-space: pre;
 }
-.plate-caption .plate-title {
-  color: var(--text);
-  opacity: 0.75;
-  margin-bottom: 0.35rem;
+/* the island glows against the night, so the homepage stays dark in either theme */
+:root:has(body.home) {
+  --bg: #0b0c10;
+  --text: #d8d6cf;
+  --muted: #7d7b74;
+  --rule: #1c1e24;
+  --code-bg: #101116;
+  --mag: #ff4fd8;
+  --cyan: #5ef2ff;
+  color-scheme: dark;
 }
 body.home main {
   position: relative;
@@ -666,7 +673,12 @@ body.home main {
   justify-content: flex-end;
   padding: 0 0 12vh 6vw;
 }
+body.home .site-head {
+  z-index: 2; /* above the canvas, which is opaque */
+}
 .intro {
+  position: relative;
+  z-index: 1;
   max-width: min(27rem, 30vw);
   font-size: 15px;
   line-height: 1.75;

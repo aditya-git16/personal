@@ -12,7 +12,8 @@
     "test": "vitest run",
     "new:note": "node scripts/new-note.mjs",
     "new:work": "node scripts/new-work.mjs",
-    "favicon": "node scripts/favicon.ts"
+    "favicon": "node scripts/favicon.ts",
+    "island": "node scripts/island.ts"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -41,6 +42,7 @@
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "unified": "^11.0.5",

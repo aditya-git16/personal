@@ -1,0 +1,10 @@
+---
+// Homepage background: a pixel-art tokamak on an island, its plasma spilling into a pool. Decorative.
+---
+
+<div class="plate" aria-hidden="true" data-plasma><canvas></canvas></div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-plasma]');
+  if (root) import('../scripts/island.ts').then((m) => m.start(root));
+</script>
