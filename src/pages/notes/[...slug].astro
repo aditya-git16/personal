@@ -75,7 +75,7 @@ const link = (n: Note | undefined) => n && { href: `/notes/${n.id}/`, title: n.d
   ) : (
     <Base title="notes" og="notes">
       <h1>notes</h1>
-      <p class="meta">derivations, project logs, paper notes and essays · <a href={url('/rss.xml')}>rss</a></p>
+      <p class="meta">derivations, project logs, paper notes and essays</p>
       <ul class="rows">
         {notes.map((n) => (
           <li>
