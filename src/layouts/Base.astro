@@ -53,12 +53,6 @@ const current = (href: string) => (href === '/' ? here === '/' : here.startsWith
     <Font cssVariable="--font-mono" preload={[{ weight: 400, style: 'normal' }, { weight: 700, style: 'normal' }]} />
     <Font cssVariable="--font-serif" preload={[{ weight: 400, style: 'normal' }]} />
     {math && <link rel="stylesheet" href={url('/katex/katex.min.css')} />}
-    <script is:inline>
-      try {
-        const t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-      } catch {}
-    </script>
     <slot name="head" />
   </head>
   <body class:list={[home && 'home']}>
@@ -76,9 +70,6 @@ const current = (href: string) => (href === '/' ? here === '/' : here.startsWith
             ))
           }
         </ul>
-        <button class="theme-toggle" type="button" hidden={home} data-pending aria-label="toggle light and dark theme">
-          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"></path></svg>
-        </button>
       </nav>
     </header>
     <main id="main" class="wrap">
@@ -91,25 +82,6 @@ const current = (href: string) => (href === '/' ? here === '/' : here.startsWith
       <a href={SITE.github}>github</a>
     </footer>
     <script>
-      const btn = document.querySelector<HTMLButtonElement>('.theme-toggle');
-      if (btn) {
-        const root = document.documentElement;
-        const sys = () => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        const cur = () => root.dataset.theme ?? sys();
-        const label = () => btn.setAttribute('aria-label', cur() === 'dark' ? 'switch to light theme' : 'switch to dark theme');
-        delete btn.dataset.pending;
-        label();
-        btn.addEventListener('click', () => {
-          const next = cur() === 'dark' ? 'light' : 'dark';
-          root.dataset.theme = next;
-          try {
-            localStorage.setItem('theme', next);
-          } catch {
-            /* storage unavailable: theme lasts for this page only */
-          }
-          label();
-        });
-      }
       // copy buttons on code blocks
       for (const pre of document.querySelectorAll<HTMLPreElement>('pre.astro-code')) {
         const b = document.createElement('button');

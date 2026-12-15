@@ -153,14 +153,6 @@ button {
   color: var(--text);
   font-weight: 700;
 }
-.theme-toggle {
-  color: var(--muted);
-  display: inline-flex;
-  padding: 0.2rem;
-}
-.theme-toggle:hover {
-  color: var(--accent);
-}
 
 .site-foot {
   padding-block: 2rem 3rem;
@@ -621,9 +613,6 @@ figure.fig > figcaption::before {
 }
 :not(pre) > code {
   color: var(--text);
-}
-.theme-toggle[data-pending] {
-  visibility: hidden; /* keeps its space, so revealing it does not shift the page */
 }
 
 /* ── landing ──────────────────────────────────────────────── */
