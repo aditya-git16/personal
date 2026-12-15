@@ -21,6 +21,7 @@ const [work, notes] = await Promise.all([getWork(), getNotes()]);
 const nav = [
   { href: '/', label: 'plasma', show: true },
   { href: '/work/', label: 'work', show: work.length > 0 },
+  { href: '/projects/', label: 'projects', show: true },
   { href: '/notes/', label: 'notes', show: notes.length > 0 },
   { href: '/about/', label: 'about', show: true },
 ].filter((n) => n.show);
