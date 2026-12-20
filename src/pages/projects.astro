@@ -2,9 +2,22 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="projects" description="Explore Single Particle Motion, an interactive simulation of a charged particle in electric and magnetic fields.">
+<Base title="projects" description="Interactive computational plasma physics simulations, including RF Plasma Lab and Single Particle Motion.">
   <div data-pagefind-body>
     <h1>projects</h1>
+    <section class="prose">
+      <h2>RF Plasma Lab</h2>
+      <p>
+        A 1D3V electrostatic particle-in-cell / Monte Carlo collision (PIC/MCC) simulation of a planar,
+        capacitively coupled argon RF discharge running in the browser via Rust and WebAssembly, adapted
+        from eduPIC.
+      </p>
+      <p>
+        <a href="https://aditya-git16.github.io/rf-plasma/">Open the simulation ↗</a>
+        {' · '}
+        <a href="https://github.com/aditya-git16/rf-plasma">GitHub ↗</a>
+      </p>
+    </section>
     <section class="prose">
       <h2>Single Particle Motion</h2>
       <p>
