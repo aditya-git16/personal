@@ -6,3 +6,7 @@ public/katex/
 
 # private material (research PDFs, plans, extracted problem lists): local only, never published or pushed
 private/
+
+# local agent instructions
+AGENTS.md
+CLAUDE.md
