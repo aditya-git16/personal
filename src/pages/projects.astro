@@ -12,7 +12,7 @@ import { projects } from '../lib/data.ts';
           <h2>{p.title}</h2>
           <p>{p.description}</p>
           <p>
-            <a href={p.url}>Open the simulation</a>
+            <a href={p.url}>{p.link}</a>
             {p.repo && <> · <a href={p.repo}>GitHub</a></>}
           </p>
         </section>
