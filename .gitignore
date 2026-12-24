@@ -10,3 +10,6 @@ private/
 # local agent instructions
 AGENTS.md
 CLAUDE.md
+
+# article drafts: local only, the finished page is what gets published
+drafts/
