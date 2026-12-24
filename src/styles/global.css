@@ -116,6 +116,25 @@ button {
   border-color: var(--text);
 }
 
+/* ── home ─────────────────────────────────────────────────── */
+.intro {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+.portrait {
+  flex: none;
+  width: 200px;
+  height: auto;
+  border-radius: 2px;
+}
+@media (max-width: 36rem) {
+  .intro {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
 /* ── type ─────────────────────────────────────────────────── */
 h1,
 h2,

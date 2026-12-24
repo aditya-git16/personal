@@ -1,20 +1,32 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/aditya.jpg';
 import Base from '../layouts/Base.astro';
 import { SITE, url } from '../lib/site.ts';
 ---
 
 <Base>
-  <div data-pagefind-body>
-    <h1>{SITE.name}</h1>
-    <p>Energy Science and Engineering student at IIT Delhi, working in computational plasma physics.</p>
-    <p>
-      My interests run from fusion to low-temperature and thermal plasmas, along with plasma–materials interaction, machine
-      learning for plasma physics, and the verification and uncertainty quantification of simulations.
-    </p>
-    <p>Previously, I worked in cryptography and software engineering at Aerius Labs. I write mostly Rust and Python.</p>
-    <p>
-      Links: <a href={SITE.github}>GitHub</a> · <a href={`mailto:${SITE.email}`}>Email</a>
-      {SITE.cv && <> · <a href={url(SITE.cv)}>CV</a></>}
-    </p>
+  <div class="intro">
+    <div data-pagefind-body>
+      <h1>{SITE.name}</h1>
+      <p>Energy Science and Engineering student at IIT Delhi, working in computational plasma physics.</p>
+      <p>
+        My interests run from fusion to low-temperature and thermal plasmas, along with plasma–materials interaction, machine
+        learning for plasma physics, and the verification and uncertainty quantification of simulations.
+      </p>
+      <p>Previously, I worked in cryptography and software engineering at Aerius Labs. I write mostly Rust and Python.</p>
+      <p>
+        Links: <a href={SITE.github}>GitHub</a> · <a href={`mailto:${SITE.email}`}>Email</a>
+        {SITE.cv && <> · <a href={url(SITE.cv)}>CV</a></>}
+      </p>
+    </div>
+    <Image
+      class="portrait"
+      src={portrait}
+      alt="Aditya Anand on a train platform at night"
+      width={200}
+      densities={[1, 2, 3]}
+      loading="eager"
+    />
   </div>
 </Base>
