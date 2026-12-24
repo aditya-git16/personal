@@ -11,11 +11,11 @@
   description: >-
     This interactive simulation shows how a charged particle moves in electric and magnetic fields,
     illustrating gyration, magnetic mirroring, E × B drift and grad-B drift.
-- title: The Plasma Zoo
-  url: https://aditya-git16.github.io/plasma-zoo/
-  repo: https://github.com/aditya-git16/plasma-zoo
+- title: Plasma Atlas
+  url: https://aditya-git16.github.io/plasma-atlas/
+  repo: https://github.com/aditya-git16/plasma-atlas
   link: Open the map
   description: >-
-    An interactive 3D map of fifteen plasmas, from a candle flame and neon signs to fusion cores,
-    placed by electron density and temperature. Click one to see its Debye length, plasma frequency
-    and collision rate, or make your own.
+    An interactive 3D map of 21 plasmas, from a candle flame to the centre of the Sun, placed by
+    electron density and temperature. Click one to see its numbers, shine a wave from radio to
+    X-rays through them all, or make your own.
