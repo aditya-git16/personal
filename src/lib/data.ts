@@ -18,6 +18,7 @@ export const projects = read(
       title: z.string().min(1),
       url: z.url(),
       repo: z.url().optional(),
+      docs: z.url().optional(),
       link: z.string().min(1).default('Open the simulation'),
       description: z.string().min(1),
     }),

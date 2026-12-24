@@ -19,3 +19,13 @@
     An interactive 3D map of 21 plasmas, from a candle flame to the centre of the Sun, placed by
     electron density and temperature. Click one to see its numbers, shine a wave from radio to
     X-rays through them all, or make your own.
+- title: PlasmaScope
+  url: https://aditya-git16.github.io/plasma-scope/
+  docs: https://aditya-git16.github.io/plasma-scope/docs/
+  repo: https://github.com/aditya-git16/plasma-scope
+  link: Open the app
+  description: >-
+    A browser tool for electrical measurements of low-temperature plasmas, such as dielectric barrier
+    discharges and plasma jets. Drop in an oscilloscope recording to get the discharge power, the
+    Lissajous (charge–voltage) analysis and the microdischarges, and to see how far probe timing
+    errors limit the result. Your files never leave your computer.

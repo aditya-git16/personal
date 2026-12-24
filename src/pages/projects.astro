@@ -13,6 +13,7 @@ import { projects } from '../lib/data.ts';
           <p>{p.description}</p>
           <p>
             <a href={p.url}>{p.link}</a>
+            {p.docs && <> · <a href={p.docs}>Guide</a></>}
             {p.repo && <> · <a href={p.repo}>GitHub</a></>}
           </p>
         </section>
