@@ -1,5 +1,4 @@
-// Muted Shiki themes matching the site palette. Comments are quiet, keywords carry weight,
-// literals take a faint tint of the plasma accent.
+// A quiet Shiki theme matching the site palette.
 const theme = (name, type, c) => ({
   name,
   type,
@@ -16,24 +15,13 @@ const theme = (name, type, c) => ({
   ],
 });
 
-export const darkTheme = theme('notebook-dark', 'dark', {
-  bg: '#101116',
-  fg: '#d8d6cf',
-  muted: '#8a887f',
-  kw: '#ece9e0',
-  str: '#9ad7dd',
-  num: '#e3a3d6',
-  fn: '#c9c6bc',
-  punct: '#a19e95',
-});
-
-export const lightTheme = theme('notebook-light', 'light', {
-  bg: '#ece8de',
-  fg: '#1b1b1b',
-  muted: '#5f5d57',
-  kw: '#000000',
-  str: '#14606a',
-  num: '#8f1a76',
-  fn: '#2b2b2b',
-  punct: '#4a4843',
+export const lightTheme = theme('site-light', 'light', {
+  bg: '#f6f6f6',
+  fg: '#222222',
+  muted: '#666666',
+  kw: '#1549a1',
+  str: '#1c6b3a',
+  num: '#8a4b08',
+  fn: '#222222',
+  punct: '#555555',
 });

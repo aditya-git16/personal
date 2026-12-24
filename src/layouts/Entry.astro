@@ -26,8 +26,8 @@ const toc = words > 1500 ? headings.filter((h) => h.depth <= 3) : [];
     </header>
     {
       toc.length > 0 && (
-        <nav class="toc meta" aria-label="contents">
-          <p class="label">contents</p>
+        <nav class="toc" aria-label="Contents">
+          <h2>Contents</h2>
           <ul class="rows">
             {toc.map((h) => (
               <li style={`padding-left:${(h.depth - 2) * 1.2}rem`}>
@@ -46,18 +46,18 @@ const toc = words > 1500 ? headings.filter((h) => h.depth <= 3) : [];
   </article>
   {
     (prev || next) && (
-      <nav class="prevnext meta" aria-label="more">
+      <nav class="prevnext meta" aria-label="More">
         <hr />
         <ul class="rows">
           {prev && (
             <li>
-              <span>← older</span>
+              <span>← Older</span>
               <a class="grow" href={url(prev.href)}>{prev.title}</a>
             </li>
           )}
           {next && (
             <li>
-              <span>→ newer</span>
+              <span>→ Newer</span>
               <a class="grow" href={url(next.href)}>{next.title}</a>
             </li>
           )}
@@ -66,3 +66,23 @@ const toc = words > 1500 ? headings.filter((h) => h.depth <= 3) : [];
     )
   }
 </Base>
+
+<script>
+  // copy buttons on code blocks
+  for (const pre of document.querySelectorAll<HTMLPreElement>('pre.astro-code')) {
+    const b = document.createElement('button');
+    b.className = 'copy';
+    b.type = 'button';
+    b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? '');
+        b.textContent = 'Copied';
+      } catch {
+        b.textContent = 'Select & copy';
+      }
+      setTimeout(() => (b.textContent = 'Copy'), 1500);
+    });
+    pre.append(b);
+  }
+</script>

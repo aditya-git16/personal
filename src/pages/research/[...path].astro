@@ -1,0 +1,112 @@
+---
+// /research/ (index) and /research/<slug>/, from src/content/work.
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Entry from '../../layouts/Entry.astro';
+import { components } from '../../components/mdx/index.ts';
+import { getWork, getNotes, notePath, workPath, STATUS_LABELS, TRACK_LABELS, type Work } from '../../lib/content.ts';
+import { url, fmtDate, isoDate } from '../../lib/site.ts';
+
+export async function getStaticPaths() {
+  const work = await getWork();
+  return [
+    { params: { path: undefined }, props: { w: undefined } },
+    ...work.map((w) => ({ params: { path: w.id }, props: { w } })),
+  ];
+}
+interface Props {
+  w?: Work;
+}
+const { w } = Astro.props;
+const work = await getWork();
+
+let page = null;
+if (w) {
+  const r = await render(w);
+  const fm = r.remarkPluginFrontmatter as { hasMath?: boolean; words?: number };
+  const logs = (await getNotes()).filter((n) => n.data.project === w.id);
+  page = { ...r, fm, logs };
+}
+---
+
+{
+  w && page ? (
+    <Entry
+      title={w.data.title}
+      description={w.data.summary}
+      og={`research/${w.id}`}
+      math={!!page.fm.hasMath}
+      headings={page.headings}
+      words={page.fm.words ?? 0}
+    >
+      <div slot="meta">
+        <p class="meta">
+          {TRACK_LABELS[w.data.track]} · {STATUS_LABELS[w.data.status]} · started{' '}
+          <time datetime={isoDate(w.data.started)}>{fmtDate(w.data.started)}</time> · updated{' '}
+          <time datetime={isoDate(w.data.updated)}>{fmtDate(w.data.updated)}</time>
+          {w.data.repo && <> · <a href={w.data.repo}>Repository</a></>}
+        </p>
+        <p class="lede">{w.data.summary}</p>
+      </div>
+      <div slot="before">
+        {w.data.verification && (
+          <aside class="verify" aria-label="verification">
+            <b>Verified against:</b> {w.data.verification}
+          </aside>
+        )}
+        {w.data.portfolio_figure && (
+          <figure>
+            <Image src={w.data.portfolio_figure.src} alt={w.data.portfolio_figure.caption} />
+            <figcaption>
+              {w.data.portfolio_figure.caption}
+              {w.data.portfolio_figure.source && <> · <a href={w.data.portfolio_figure.source}>Source</a></>}
+            </figcaption>
+          </figure>
+        )}
+      </div>
+      <page.Content components={components} />
+      <div slot="after">
+        {w.data.figures?.map((f) => (
+          <figure class="fig">
+            <Image src={f.src} alt={f.caption} />
+            <figcaption>
+              {f.caption}
+              {f.source && <> · <a href={f.source}>Source</a></>}
+            </figcaption>
+          </figure>
+        ))}
+        {page.logs.length > 0 && (
+          <>
+            <h2>Project log</h2>
+            <ul class="rows">
+              {page.logs.map((n) => (
+                <li>
+                  <time class="meta">{isoDate(n.data.date)}</time>
+                  <a class="grow" href={url(notePath(n))}>{n.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {w.data.repo && (
+          <p class="meta">
+            Code and figure scripts: <a href={w.data.repo}>{w.data.repo.replace(/^https?:\/\//, '')}</a>
+          </p>
+        )}
+      </div>
+    </Entry>
+  ) : (
+    <Base title="Research" og="research" description="Research by Aditya Anand in computational plasma physics.">
+      <h1>Research</h1>
+      <ul>
+        {work.map((x) => (
+          <li>
+            <a href={url(workPath(x))}>{x.data.title}</a>: {x.data.summary}
+          </li>
+        ))}
+        <li>Bachelor's thesis: modelled a graphite-electrode DC thermal arc in Ar/CO₂ in COMSOL</li>
+      </ul>
+    </Base>
+  )
+}

@@ -1,8 +1,6 @@
 ---
-import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { SITE, url } from '../lib/site.ts';
-import { getWork, getNotes } from '../lib/content.ts';
 
 interface Props {
   title?: string;
@@ -10,21 +8,18 @@ interface Props {
   og?: string; // OG image path under /og/, without extension
   math?: boolean;
   type?: 'website' | 'article';
-  home?: boolean; // full-bleed landing page: no footer, content over the ambient background
 }
-const { title, description = SITE.description, og = 'index', math = false, type = 'website', home = false } = Astro.props;
+const { title, description = SITE.description, og = 'index', math = false, type = 'website' } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.name}` : SITE.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(url(`/og/${og}.png`), Astro.site);
 
-const [work, notes] = await Promise.all([getWork(), getNotes()]);
 const nav = [
-  { href: '/', label: 'home', show: true },
-  { href: '/work/', label: 'work', show: work.length > 0 },
-  { href: '/projects/', label: 'projects', show: true },
-  { href: '/notes/', label: 'notes', show: notes.length > 0 },
-  { href: '/about/', label: 'about', show: true },
-].filter((n) => n.show);
+  { href: '/', label: SITE.name },
+  { href: '/research/', label: 'Research' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/writing/', label: 'Writing' },
+];
 const here = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
 const current = (href: string) => (href === '/' ? here === '/' : here.startsWith(href));
 ---
@@ -36,7 +31,7 @@ const current = (href: string) => (href === '/' ? here === '/' : here.startsWith
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="author" content={SITE.author} />
+    <meta name="author" content={SITE.name} />
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title ?? SITE.name} />
     <meta property="og:description" content={description} />
@@ -44,21 +39,19 @@ const current = (href: string) => (href === '/' ? here === '/' : here.startsWith
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
-    <meta name="theme-color" content="#0b0c10" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href={url('/rss.xml')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
-    <Font cssVariable="--font-mono" preload={[{ weight: 400, style: 'normal' }, { weight: 700, style: 'normal' }]} />
-    <Font cssVariable="--font-serif" preload={[{ weight: 400, style: 'normal' }]} />
     {math && <link rel="stylesheet" href={url('/katex/katex.min.css')} />}
     <slot name="head" />
   </head>
-  <body class:list={[home && 'home']}>
-    <a class="skip" href="#main">skip to content</a>
-    <header class="wrap site-head">
-      <nav aria-label="main" class="nav-row">
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <nav aria-label="Main">
         <ul class="nav">
           {
             nav.map((n) => (
@@ -75,29 +68,5 @@ const current = (href: string) => (href === '/' ? here === '/' : here.startsWith
     <main id="main" class="wrap">
       <slot />
     </main>
-    <footer class="wrap site-foot" hidden={home}>
-      <span>© {new Date().getFullYear()} {SITE.author}</span>
-      <a href={url('/search/')}>search</a>
-      <a href={SITE.github}>github</a>
-    </footer>
-    <script>
-      // copy buttons on code blocks
-      for (const pre of document.querySelectorAll<HTMLPreElement>('pre.astro-code')) {
-        const b = document.createElement('button');
-        b.className = 'copy';
-        b.type = 'button';
-        b.textContent = 'copy';
-        b.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? '');
-            b.textContent = 'copied';
-          } catch {
-            b.textContent = 'select & copy';
-          }
-          setTimeout(() => (b.textContent = 'copy'), 1500);
-        });
-        pre.append(b);
-      }
-    </script>
   </body>
 </html>

@@ -11,17 +11,14 @@
     "lint": "eslint .",
     "test": "vitest run",
     "new:note": "node scripts/new-note.mjs",
-    "new:work": "node scripts/new-work.mjs",
-    "favicon": "node scripts/favicon.ts",
-    "island": "node scripts/island.ts"
+    "new:work": "node scripts/new-work.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource/jetbrains-mono": "^5.3.0",
-    "@fontsource/newsreader": "^5.3.0",
+    "@fontsource/arimo": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "@shikijs/transformers": "^4.6.0",
     "astro": "^7.4.14",
@@ -42,7 +39,6 @@
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
-    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "unified": "^11.0.5",

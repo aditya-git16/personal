@@ -16,6 +16,6 @@ const { src, caption, source, alt = caption } = Astro.props;
   {typeof src === 'string' ? <img src={src} alt={alt} loading="lazy" decoding="async" /> : <Image src={src} alt={alt} />}
   <figcaption>
     {caption}
-    {source && <> · <a href={source}>source</a></>}
+    {source && <> · <a href={source}>Source</a></>}
   </figcaption>
 </figure>

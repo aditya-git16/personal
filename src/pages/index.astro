@@ -1,20 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
-import IslandHero from '../components/IslandHero.astro';
-import { SITE } from '../lib/site.ts';
+import { SITE, url } from '../lib/site.ts';
 ---
 
-<Base home>
-  <IslandHero />
-  <aside class="plate-caption" aria-hidden="true">
-    <p data-plasma-readout>t 000.00 s</p>
-  </aside>
-  <section class="intro">
-    <div class="intro-body">
-      <p>hi, I'm aditya, undergrad @ iitd working on computational plasma physics, fusion, plasma–materials interaction and surrogate models.</p>
-    </div>
-    <p class="links-row">
-      <a href={SITE.github}>github</a>{' '}<span>/</span>{' '}<a href={`mailto:${SITE.email}`}>email</a>
+<Base>
+  <div data-pagefind-body>
+    <h1>{SITE.name}</h1>
+    <p>Energy Science and Engineering student at IIT Delhi, working in computational plasma physics.</p>
+    <p>
+      My interests run from fusion to low-temperature and thermal plasmas, along with plasma–materials interaction, machine
+      learning for plasma physics, and the verification and uncertainty quantification of simulations.
     </p>
-  </section>
+    <p>Previously, I worked in cryptography and software engineering at Aerius Labs. I write mostly Rust and Python.</p>
+    <p>
+      Links: <a href={SITE.github}>GitHub</a> · <a href={`mailto:${SITE.email}`}>Email</a>
+      {SITE.cv && <> · <a href={url(SITE.cv)}>CV</a></>}
+    </p>
+  </div>
 </Base>

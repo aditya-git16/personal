@@ -8,7 +8,7 @@ const { against, result } = Astro.props;
 ---
 
 <aside class="verify" aria-label="verification">
-  <b>verified against:</b> {against}
-  {result && <p><span class="muted">result:</span> {result}</p>}
+  <b>Verified against:</b> {against}
+  {result && <p><span class="muted">Result:</span> {result}</p>}
   {Astro.slots.has('default') && <p><slot /></p>}
 </aside>

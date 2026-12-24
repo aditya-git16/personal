@@ -11,4 +11,14 @@ const read = <T>(file: string, schema: z.ZodType<T>): T => {
   return res.data;
 };
 
-export const now = read('now.yaml', z.array(z.string()));
+export const projects = read(
+  'projects.yaml',
+  z.array(
+    z.object({
+      title: z.string().min(1),
+      url: z.url(),
+      repo: z.url().optional(),
+      description: z.string().min(1),
+    }),
+  ),
+);

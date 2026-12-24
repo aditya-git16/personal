@@ -4,9 +4,10 @@ interface Props {
   kind?: 'note' | 'warning' | 'open-question';
 }
 const { kind = 'note' } = Astro.props;
+const LABELS = { note: 'Note', warning: 'Warning', 'open-question': 'Open question' };
 ---
 
 <aside class={`callout ${kind}`}>
-  <span class="meta">{kind.replace('-', ' ')}</span>
+  <span class="meta">{LABELS[kind]}</span>
   <slot />
 </aside>

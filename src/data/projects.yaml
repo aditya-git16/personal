@@ -1,0 +1,13 @@
+# Projects, in the order shown on /projects.
+- title: RF Plasma Lab
+  url: https://aditya-git16.github.io/rf-plasma/
+  repo: https://github.com/aditya-git16/rf-plasma
+  description: >-
+    A 1D3V electrostatic particle-in-cell / Monte Carlo collision (PIC/MCC) simulation of a planar,
+    capacitively coupled argon RF discharge running in the browser via Rust and WebAssembly, adapted
+    from eduPIC.
+- title: Single Particle Motion
+  url: https://aditya-git16.github.io/single-particle-motion/
+  description: >-
+    This interactive simulation shows how a charged particle moves in electric and magnetic fields,
+    illustrating gyration, magnetic mirroring, E × B drift and grad-B drift.

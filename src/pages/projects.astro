@@ -1,30 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import { projects } from '../lib/data.ts';
 ---
 
-<Base title="projects" description="Interactive computational plasma physics simulations, including RF Plasma Lab and Single Particle Motion.">
+<Base title="Projects" description="Interactive computational plasma physics simulations, including RF Plasma Lab and Single Particle Motion.">
   <div data-pagefind-body>
-    <h1>projects</h1>
-    <section class="prose">
-      <h2>RF Plasma Lab</h2>
-      <p>
-        A 1D3V electrostatic particle-in-cell / Monte Carlo collision (PIC/MCC) simulation of a planar,
-        capacitively coupled argon RF discharge running in the browser via Rust and WebAssembly, adapted
-        from eduPIC.
-      </p>
-      <p>
-        <a href="https://aditya-git16.github.io/rf-plasma/">Open the simulation ↗</a>
-        {' · '}
-        <a href="https://github.com/aditya-git16/rf-plasma">GitHub ↗</a>
-      </p>
-    </section>
-    <section class="prose">
-      <h2>Single Particle Motion</h2>
-      <p>
-        This interactive simulation shows how a charged particle moves in electric and magnetic fields,
-        illustrating gyration, magnetic mirroring, E × B drift and grad-B drift.
-      </p>
-      <p><a href="https://aditya-git16.github.io/single-particle-motion/">Open the simulation ↗</a></p>
-    </section>
+    <h1>Projects</h1>
+    {
+      projects.map((p) => (
+        <section>
+          <h2>{p.title}</h2>
+          <p>{p.description}</p>
+          <p>
+            <a href={p.url}>Open the simulation</a>
+            {p.repo && <> · <a href={p.repo}>GitHub</a></>}
+          </p>
+        </section>
+      ))
+    }
   </div>
 </Base>

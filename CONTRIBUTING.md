@@ -12,9 +12,9 @@ green build means the content is consistent.
 | `npm run build` | Static build into `dist/`, then the Pagefind search index. |
 | `npm run preview` | Serve `dist/` locally (after a build), including search. |
 | `npm run check` | `astro check` (types and content schemas) and ESLint. |
-| `npm test` | Vitest: the physics behind the homepage scenes, and the Markdown pipeline. |
+| `npm test` | Vitest: the Markdown pipeline. |
 | `npm run new:note -- "title" --kind derivation` | Scaffold a note. Kinds: `derivation`, `project-log` (needs `--project <work-slug>`), `paper-notes`, `open-problem`, `essay`. Add `--draft` to keep it out of production. |
-| `npm run new:work -- grad-shafranov "The Grad–Shafranov equation"` | Scaffold a project at `/work/grad-shafranov/`. |
+| `npm run new:work -- grad-shafranov "The Grad–Shafranov equation"` | Scaffold a research entry at `/research/grad-shafranov/`. |
 
 Scaffolds are created on your machine only; they are published when you commit them. Fill in `summary`
 (and `verification` for projects) before building, because the schema requires them.
@@ -22,10 +22,10 @@ Scaffolds are created on your machine only; they are published when you commit t
 ## Where files go
 
 ```
-src/content/notes/<slug>/index.mdx    a note; figures, data and refs.bib live beside it
+src/content/notes/<slug>/index.mdx    a post → /writing/<slug>/; figures, data and refs.bib live beside it
 src/content/notes/<slug>/scripts/     the Python (or other) code that generated each figure
-src/content/work/<slug>/index.mdx      a project → /work/<slug>/
-src/data/now.yaml                      the "currently" list on /about
+src/content/work/<slug>/index.mdx      a research entry → /research/<slug>/
+src/data/projects.yaml                 the list on /projects
 private/                               git-ignored: research PDFs, plans, extracted problem lists (never published)
 ```
 
@@ -119,7 +119,7 @@ import fluxSurfaces from './flux-surfaces.svg';
 <Figure src={fluxSurfaces} caption="Flux surfaces of the Solov'ev equilibrium, κ = 1.6." source="https://github.com/aditya-git16/…/scripts/fig1.py" />
 ```
 
-Figures are numbered automatically ("fig. 1 · …"). `src` can also be a URL string. `alt` defaults to the caption.
+Figures are numbered automatically ("Figure 1. …"). `src` can also be a URL string. `alt` defaults to the caption.
 
 ### `<Verification against="…" result="…">`
 
@@ -183,12 +183,15 @@ of it. Research PDFs and plans live in `private/`, which is git-ignored and neve
 
 ## Printing
 
-Notes print without navigation, in serif, with footnotes as a list and references kept. Use the
+Posts print without navigation, with footnotes as a list and references kept. Use the
 browser's print dialog.
 
 ## Data files
 
-- `src/data/now.yaml`: the "currently" list on /about, one quoted string per line.
+- `src/data/projects.yaml`: title, links and `description` of each project.
+
+The homepage text is in `src/pages/index.astro`. The thesis line on /research is in
+`src/pages/research/[...path].astro`.
 
 ## Deploying
 

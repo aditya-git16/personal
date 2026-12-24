@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { getNotes, type Note } from '../../../lib/content.ts';
+import { getNotes, notePath, type Note } from '../../../lib/content.ts';
 import { url, isoDate } from '../../../lib/site.ts';
 
 export async function getStaticPaths() {
@@ -15,14 +15,14 @@ const { tag } = Astro.params;
 const { notes } = Astro.props;
 ---
 
-<Base title={`#${tag}`} og="notes">
+<Base title={`#${tag}`} og="writing">
   <h1>#{tag}</h1>
   <ul class="rows">
     {
       notes.map((n) => (
         <li>
           <time class="meta" datetime={isoDate(n.data.date)}>{isoDate(n.data.date)}</time>
-          <a class="grow" href={url(`/notes/${n.id}/`)}>{n.data.title}</a>
+          <a class="grow" href={url(notePath(n))}>{n.data.title}</a>
         </li>
       ))
     }

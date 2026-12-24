@@ -2,13 +2,13 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="search" og="index" description="Search notes and projects.">
-  <h1>search</h1>
+<Base title="Search" og="index" description="Search the site.">
+  <h1>Search</h1>
   <form class="search" role="search" data-search>
-    <label class="sr-only" for="q">search the site</label>
-    <input id="q" type="search" placeholder="type to search…" autocomplete="off" />
+    <label class="sr-only" for="q">Search the site</label>
+    <input id="q" type="search" placeholder="Type to search…" autocomplete="off" />
   </form>
-  <p class="meta" data-status>search runs in the browser and needs javascript.</p>
+  <p class="meta" data-status>Search runs in the browser and needs JavaScript.</p>
   <ul class="rows" data-results></ul>
 </Base>
 
@@ -29,7 +29,7 @@ import Base from '../layouts/Base.astro';
       pf ??= (await import(/* @vite-ignore */ `${base}pagefind/pagefind.js`)) as Pf;
       await pf.options({ baseUrl: base });
     } catch {
-      status.textContent = 'the search index is built with `npm run build`; it is not available in dev.';
+      status.textContent = 'The search index is built with `npm run build`; it is not available in dev.';
       return;
     }
     const q = input.value.trim();
